@@ -1,0 +1,73 @@
+# PYROS Phase I Master Configuration
+project:
+  name: "PYROS"
+  full_name: "Predictive YOLO Risk and Outbreak Surveillance Engine"
+  course: "CSAI3027P - Deep Learning"
+  phase: "Phase_I"
+  version: "1.0.0"
+
+reproducibility:
+  seed: 42
+  deterministic: true
+  benchmark: false
+
+hardware:
+  preferred_device: "cuda"  # Auto-falls back to cpu if cuda unavailable
+  num_workers: 4
+  pin_memory: true
+
+data:
+  dataset_name: "D-Fire"
+  raw_dir: "data/d-fire"
+  splits_dir: "Phase_I/splits"
+  train_split: "Phase_I/splits/train.csv"
+  val_split: "Phase_I/splits/val.csv"
+  test_split: "Phase_I/splits/test.csv"
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  clustering:
+    phash_hamming_threshold: 4  # Near-duplicate threshold for scene grouping
+  classes:
+    0: "smoke"
+    1: "fire"
+  num_classes: 2
+  input_resolution: [224, 224]
+
+baseline_model:
+  name: "PYROS_Scratch_Baseline_CNN"
+  type: "scratch_cnn"
+  in_channels: 3
+  conv_layers: [32, 64, 128]
+  kernel_size: 3
+  fc_units: 128
+  dropout_rate: 0.3
+  activation: "ReLU"
+
+main_model:
+  name: "PYROS_FineTuned_ResNet18"
+  backbone: "resnet18"
+  fine_tuning_strategy: "freeze_features_unfreeze_layer4_head"
+  num_classes: 3  # 0: background/negative, 1: smoke, 2: fire (or multi-label)
+
+training:
+  batch_size: 32
+  epochs: 15
+  optimizer: "AdamW"
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  loss_function: "CrossEntropyLoss"  # or BCEWithLogitsLoss for multi-label
+  scheduler: "CosineAnnealingLR"
+  early_stopping_patience: 4
+
+evaluation:
+  metric_priority: ["recall", "precision", "false_alarm_rate", "f1_score"]
+  confidence_threshold: 0.50
+
+paths:
+  results_dir: "Phase_I/results"
+  curves_dir: "Phase_I/results/curves"
+  experiment_log: "Phase_I/results/experiment_log.csv"
+  source_log: "Phase_I/logs/source_contribution_log.csv"
+  genai_log: "Phase_I/logs/genai_log.csv"

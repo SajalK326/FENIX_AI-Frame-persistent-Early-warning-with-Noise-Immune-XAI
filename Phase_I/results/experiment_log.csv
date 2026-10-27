@@ -1,0 +1,1 @@
+run_id, timestamp, seed, data_version, split_manifest, model_name, hyperparameters, val_loss, val_recall, val_precision, val_far, val_f1, hardware, runtime_seconds, notes
