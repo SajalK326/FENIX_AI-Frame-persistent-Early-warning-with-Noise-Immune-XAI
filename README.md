@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2+-ee4c2c.svg)](https://pytorch.org/)
 [![CUDA Acceleration](https://img.shields.io/badge/CUDA-RTX%203050-green.svg)](https://developer.nvidia.com/cuda-zone)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Proprietary Project](https://img.shields.io/badge/License-Proprietary-red.svg)](#7-intellectual-property--copyright)
 
 **Deep Learning PBL**  
 * **Student Name:** Sajal Kapoor  
@@ -104,10 +104,18 @@ python Phase_I/src/utils/seed.py
 
 ### 3. Run Audit & Splitting Notebooks
 Open and run in your IDE / Jupyter environment:
-1. `Phase_I/src/01_dataset_audit.ipynb`
-2. `Phase_I/src/02_leakage_and_splits.ipynb`
+1. `Phase_I/01_dataset_audit.ipynb`
+2. `Phase_I/02_leakage_and_splits.ipynb`
 
 ---
 
 ## 6. Compliance & Responsible Use
 * **Non-Surveillance Statement:** PYROS is engineered exclusively for environmental hazard monitoring (forest canopy, vegetation smoke plumes, industrial burn facilities). It does not capture or process facial biometrics, license plates, or private property telemetry.
+
+---
+
+## 7. Intellectual Property & Copyright
+* **Copyright © 2026 Sajal Kapoor. All Rights Reserved.**
+* This codebase, architecture implementation, and experimental work represent original intellectual property developed for academic evaluation in **Deep Learning PBL**.
+* No open-source, public reuse, or permissive distribution license is granted for this repository. Unauthorized reproduction, modification, redistribution, or commercial use without express written permission is strictly prohibited.
+* *Note:* The external D-Fire dataset retains its independent academic license under its respective authors.
