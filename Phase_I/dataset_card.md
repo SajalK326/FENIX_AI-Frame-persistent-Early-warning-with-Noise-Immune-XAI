@@ -69,7 +69,7 @@ These hard negatives are preserved in both training and test splits to penalize 
 
 ### 5.1 Privacy & Intended Use
 * **Non-Surveillance Statement:** D-Fire images exclusively capture uninhabited natural landscapes, forest canopies, industrial burn tests, and distant smoke plumes.
-* **No Biometric Data:** The dataset contains no identifiable human faces, personal license plates, or private property identifiers. It complies with the ethical guidelines set forth in the CSAI3027P Hackathon instructions for environmental hazard monitoring.
+* **No Biometric Data:** The dataset contains no identifiable human faces, personal license plates, or private property identifiers. It complies with the ethical guidelines set forth for environmental hazard monitoring in Deep Learning PBL.
 
 ### 5.2 Known Limitations
 * **Early Smoke Transparency:** Thin smoke plumes against light cloud backgrounds have lower contrast, making early detection more challenging than bright nocturnal flame detection.

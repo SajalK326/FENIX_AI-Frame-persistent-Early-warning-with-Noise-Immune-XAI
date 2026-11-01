@@ -1,9 +1,14 @@
 project:
   name: "PYROS"
   full_name: "Predictive YOLO Risk and Outbreak Surveillance Engine"
-  course: "CSAI3027P - Deep Learning"
+  project_type: "Deep Learning PBL"
   phase: "Phase_I"
   version: "1.0.0"
+  student:
+    name: "Sajal Kapoor"
+    sap_id: "590011842"
+    batch: "B. Tech CSE AIML B2 (3rd Year)"
+    institution: "UPES, Dehradun"
 
 reproducibility:
   seed: 42

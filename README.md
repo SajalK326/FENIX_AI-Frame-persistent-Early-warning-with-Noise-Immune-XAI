@@ -5,10 +5,11 @@
 [![CUDA Acceleration](https://img.shields.io/badge/CUDA-RTX%203050-green.svg)](https://developer.nvidia.com/cuda-zone)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Course:** CSAI3027P — Deep Learning (Two-Phase Innovation Hackathon)  
-**Instructor:** Dr. Sandeep Chand Kumain, Assistant Professor, SocS AI Cluster  
-**Institution:** School of Computer Science, UPES Dehradun  
-**Student:** Sajal Kapoor (SAP ID: 590011842 | Batch: AIML B2)  
+**Deep Learning PBL**  
+* **Student Name:** Sajal Kapoor  
+* **SAP ID:** 590011842  
+* **Batch:** B. Tech CSE AIML B2 (3rd Year)  
+* **Institution:** UPES, Dehradun  
 
 ---
 

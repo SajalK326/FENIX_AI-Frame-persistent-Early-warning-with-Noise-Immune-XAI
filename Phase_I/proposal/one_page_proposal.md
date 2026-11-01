@@ -3,11 +3,10 @@
 **PYROS: Predictive YOLO Risk and Outbreak Surveillance Engine**  
 **Deep Learning PBL**  
 
-* **Submitted by:** Sajal Kapoor
+* **Student Name:** Sajal Kapoor
 * **SAP ID:** 590011842
-* **Course:** B. Tech CSE (3rd Year)
-* **Batch:** AIML B2
-* **Institution:** UPES Dehradun  
+* **Batch:** B. Tech CSE AIML B2 (3rd Year)
+* **Institution:** UPES, Dehradun  
 
 ---
 
