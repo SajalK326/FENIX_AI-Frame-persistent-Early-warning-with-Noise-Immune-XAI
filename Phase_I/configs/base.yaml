@@ -1,4 +1,3 @@
-# PYROS Phase I Master Configuration
 project:
   name: "PYROS"
   full_name: "Predictive YOLO Risk and Outbreak Surveillance Engine"
@@ -12,13 +11,13 @@ reproducibility:
   benchmark: false
 
 hardware:
-  preferred_device: "cuda"  # Auto-falls back to cpu if cuda unavailable
+  preferred_device: "cuda"  # Fallback to CPU if CUDA is unavailable
   num_workers: 4
   pin_memory: true
 
 data:
   dataset_name: "D-Fire"
-  raw_dir: "data/d-fire"
+  raw_dir: "data"
   splits_dir: "Phase_I/splits"
   train_split: "Phase_I/splits/train.csv"
   val_split: "Phase_I/splits/val.csv"
@@ -36,20 +35,27 @@ data:
   input_resolution: [224, 224]
 
 baseline_model:
-  name: "PYROS_Scratch_Baseline_CNN"
-  type: "scratch_cnn"
-  in_channels: 3
-  conv_layers: [32, 64, 128]
-  kernel_size: 3
-  fc_units: 128
-  dropout_rate: 0.3
-  activation: "ReLU"
+  name: "Reference_ResNet18_Baseline"
+  type: "reference_benchmark"
+  backbone: "resnet18"
+  pretrained: true
+  description: "Standard off-the-shelf reference vision model benchmark"
 
 main_model:
-  name: "PYROS_FineTuned_ResNet18"
-  backbone: "resnet18"
-  fine_tuning_strategy: "freeze_features_unfreeze_layer4_head"
-  num_classes: 3  # 0: background/negative, 1: smoke, 2: fire (or multi-label)
+  name: "PYROS_Adapted_ResNet18"
+  type: "domain_adapted_finetuned"
+  base_reference: "resnet18"
+  pretrained: true
+  num_classes: 3  # 0: neither/negative, 1: smoke, 2: fire
+  fine_tuning_strategy:
+    freeze_layers: ["conv1", "bn1", "layer1", "layer2", "layer3"]
+    unfreeze_layers: ["layer4", "fc"]
+  custom_head:
+    in_features: 512
+    hidden_dim: 128
+    dropout_rate: 0.3
+    activation: "ReLU"
+    num_classes: 3
 
 training:
   batch_size: 32
@@ -57,7 +63,7 @@ training:
   optimizer: "AdamW"
   learning_rate: 0.0005
   weight_decay: 0.0001
-  loss_function: "CrossEntropyLoss"  # or BCEWithLogitsLoss for multi-label
+  loss_function: "CrossEntropyLoss"
   scheduler: "CosineAnnealingLR"
   early_stopping_patience: 4
 

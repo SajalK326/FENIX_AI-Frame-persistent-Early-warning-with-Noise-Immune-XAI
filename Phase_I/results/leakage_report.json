@@ -1,0 +1,23 @@
+{
+  "train_vs_val": {
+    "comparison": "train_vs_val",
+    "exact_identical_frames": 592,
+    "sampled_near_duplicates": 222,
+    "sample_size": 1000,
+    "leakage_status": "FLAGGED - 592 identical frames"
+  },
+  "train_vs_test": {
+    "comparison": "train_vs_test",
+    "exact_identical_frames": 753,
+    "sampled_near_duplicates": 233,
+    "sample_size": 1000,
+    "leakage_status": "FLAGGED - 753 identical frames"
+  },
+  "val_vs_test": {
+    "comparison": "val_vs_test",
+    "exact_identical_frames": 327,
+    "sampled_near_duplicates": 243,
+    "sample_size": 1000,
+    "leakage_status": "FLAGGED - 327 identical frames"
+  }
+}

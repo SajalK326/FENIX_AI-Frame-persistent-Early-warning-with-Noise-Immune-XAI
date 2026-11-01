@@ -1,0 +1,71 @@
+{
+  "total_images": 21527,
+  "total_corrupt_images": 0,
+  "categories_total": {
+    "neither (negative)": 9838,
+    "smoke only": 5867,
+    "both smoke and fire": 4658,
+    "fire only": 1164
+  },
+  "smoke_bounding_boxes": 11865,
+  "fire_bounding_boxes": 14692,
+  "resolutions": {
+    "min_width": 162,
+    "max_width": 4288,
+    "mean_width": 984.3,
+    "min_height": 142,
+    "max_height": 2848,
+    "mean_height": 582.1,
+    "mean_aspect_ratio": 1.688
+  },
+  "per_split_breakdown": {
+    "train": {
+      "split": "train",
+      "total_images": 14122,
+      "valid_images": 14122,
+      "corrupt_images": 0,
+      "category_distribution": {
+        "neither (negative)": 6458,
+        "smoke only": 3836,
+        "fire only": 770,
+        "both smoke and fire": 3058
+      },
+      "class_bbox_counts": {
+        "fire_boxes": 9638,
+        "smoke_boxes": 7794
+      }
+    },
+    "val": {
+      "split": "val",
+      "total_images": 3099,
+      "valid_images": 3099,
+      "corrupt_images": 0,
+      "category_distribution": {
+        "neither (negative)": 1375,
+        "smoke only": 845,
+        "fire only": 174,
+        "both smoke and fire": 705
+      },
+      "class_bbox_counts": {
+        "smoke_boxes": 1756,
+        "fire_boxes": 2176
+      }
+    },
+    "test": {
+      "split": "test",
+      "total_images": 4306,
+      "valid_images": 4306,
+      "corrupt_images": 0,
+      "category_distribution": {
+        "neither (negative)": 2005,
+        "smoke only": 1186,
+        "fire only": 220,
+        "both smoke and fire": 895
+      },
+      "class_bbox_counts": {
+        "smoke_boxes": 2315,
+        "fire_boxes": 2878
+      }
+    }
+  }
+}
