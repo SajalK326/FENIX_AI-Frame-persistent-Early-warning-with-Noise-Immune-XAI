@@ -17,7 +17,7 @@ reproducibility:
 
 hardware:
   preferred_device: "cuda"  # Fallback to CPU if CUDA is unavailable
-  num_workers: 4
+  num_workers: 2
   pin_memory: true
 
 data:
@@ -44,23 +44,37 @@ baseline_model:
   type: "reference_benchmark"
   backbone: "resnet18"
   pretrained: true
-  description: "Standard off-the-shelf reference vision model benchmark"
+  weights: "ResNet18_Weights.IMAGENET1K_V1"
+  num_classes: 2
+  description: "Standard off-the-shelf reference vision model benchmark with all layers trainable"
 
 main_model:
   name: "PYROS_Adapted_ResNet18"
   type: "domain_adapted_finetuned"
   base_reference: "resnet18"
   pretrained: true
-  num_classes: 3  # 0: neither/negative, 1: smoke, 2: fire
+  weights: "ResNet18_Weights.IMAGENET1K_V1"
+  num_classes: 2
   fine_tuning_strategy:
     freeze_layers: ["conv1", "bn1", "layer1", "layer2", "layer3"]
     unfreeze_layers: ["layer4", "fc"]
+    eval_frozen_bn: true
   custom_head:
     in_features: 512
     hidden_dim: 128
     dropout_rate: 0.3
     activation: "ReLU"
-    num_classes: 3
+    num_classes: 2
+
+scratch_cnn:
+  name: "Scratch_CNN"
+  type: "custom_scratch_cnn"
+  num_classes: 2
+  in_channels: 3
+  channels: [32, 64, 128, 256]
+  kernel_size: 3
+  dropout_rate: 0.3
+  description: "Custom 4-stage convolutional neural network trained from random initialization"
 
 training:
   batch_size: 32
@@ -68,13 +82,18 @@ training:
   optimizer: "AdamW"
   learning_rate: 0.0005
   weight_decay: 0.0001
-  loss_function: "CrossEntropyLoss"
+  loss_function: "BCEWithLogitsLoss"
+  pos_weight: [1.0453, 2.6963]  # [smoke_pos_weight, fire_pos_weight] computed from TRAIN split only
   scheduler: "CosineAnnealingLR"
+  warmup_epochs: 2
   early_stopping_patience: 4
 
 evaluation:
-  metric_priority: ["recall", "precision", "false_alarm_rate", "f1_score"]
+  metric_priority: ["recall", "precision", "false_alarm_rate", "f1_score", "pr_auc"]
   confidence_threshold: 0.50
+  val_threshold_tuning: true
+  bootstrap_iterations: 1000
+  bootstrap_ci: 0.95
 
 paths:
   results_dir: "Phase_I/results"

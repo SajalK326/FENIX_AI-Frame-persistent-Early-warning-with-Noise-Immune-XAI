@@ -1,7 +1,3 @@
-Claude-Project first steps-20261027-1959.pdf
-Claude-Selecting a class project with balanced difficulty-20261027-2001.pdf
-CSAI3027P_Two_Phase_Hackathon_Instructions_for_Students.pdf
-Deep Learning - PBL (1).docx
 *.pdf
 *.docx
 *.doc
@@ -40,3 +36,5 @@ datasets/
 .DS_Store
 Thumbs.db
 
+*.sha256
+requirements.txt
