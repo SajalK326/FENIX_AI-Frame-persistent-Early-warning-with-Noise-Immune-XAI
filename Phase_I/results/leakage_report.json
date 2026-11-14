@@ -1,23 +1,110 @@
 {
-  "train_vs_val": {
-    "comparison": "train_vs_val",
-    "exact_identical_frames": 592,
-    "sampled_near_duplicates": 222,
-    "sample_size": 1000,
-    "leakage_status": "FLAGGED - 592 identical frames"
+  "description": "Exhaustive perceptual hash (pHash 64-bit) leakage audit before and after cluster-based deduplicated splitting at Hamming distance threshold <= 4.",
+  "parameters": {
+    "phash_hamming_threshold": 4,
+    "seed": 42,
+    "total_images": 21527,
+    "unique_phashes": 16619,
+    "total_clusters": 12205
   },
-  "train_vs_test": {
-    "comparison": "train_vs_test",
-    "exact_identical_frames": 753,
-    "sampled_near_duplicates": 233,
-    "sample_size": 1000,
-    "leakage_status": "FLAGGED - 753 identical frames"
+  "before_original_split": {
+    "train_vs_val": {
+      "hamming_0": {
+        "unique_hashes_shared": 592,
+        "images_in_train": 2054,
+        "images_in_val": 844,
+        "total_images_affected": 2898
+      },
+      "hamming_le_4": {
+        "unique_hashes_train_with_match": 2520,
+        "unique_hashes_val_with_match": 1120,
+        "images_in_train": 4967,
+        "images_in_val": 1390,
+        "total_images_affected": 6357,
+        "total_cross_split_pairs_le_4": 9053
+      }
+    },
+    "train_vs_test": {
+      "hamming_0": {
+        "unique_hashes_shared": 753,
+        "images_in_train": 2494,
+        "images_in_test": 1185,
+        "total_images_affected": 3679
+      },
+      "hamming_le_4": {
+        "unique_hashes_train_with_match": 2798,
+        "unique_hashes_test_with_match": 1494,
+        "images_in_train": 5379,
+        "images_in_test": 1973,
+        "total_images_affected": 7352,
+        "total_cross_split_pairs_le_4": 11941
+      }
+    },
+    "val_vs_test": {
+      "hamming_0": {
+        "unique_hashes_shared": 327,
+        "images_in_val": 528,
+        "images_in_test": 641,
+        "total_images_affected": 1169
+      },
+      "hamming_le_4": {
+        "unique_hashes_val_with_match": 884,
+        "unique_hashes_test_with_match": 1065,
+        "images_in_val": 1144,
+        "images_in_test": 1496,
+        "total_images_affected": 2640,
+        "total_cross_split_pairs_le_4": 4435
+      }
+    }
   },
-  "val_vs_test": {
-    "comparison": "val_vs_test",
-    "exact_identical_frames": 327,
-    "sampled_near_duplicates": 243,
-    "sample_size": 1000,
-    "leakage_status": "FLAGGED - 327 identical frames"
+  "after_cluster_split": {
+    "train_vs_val": {
+      "hamming_0": {
+        "unique_hashes_shared": 0,
+        "images_in_train": 0,
+        "images_in_val": 0,
+        "total_images_affected": 0
+      },
+      "hamming_le_4": {
+        "unique_hashes_train_with_match": 0,
+        "unique_hashes_val_with_match": 0,
+        "images_in_train": 0,
+        "images_in_val": 0,
+        "total_images_affected": 0,
+        "total_cross_split_pairs_le_4": 0
+      }
+    },
+    "train_vs_test": {
+      "hamming_0": {
+        "unique_hashes_shared": 0,
+        "images_in_train": 0,
+        "images_in_test": 0,
+        "total_images_affected": 0
+      },
+      "hamming_le_4": {
+        "unique_hashes_train_with_match": 0,
+        "unique_hashes_test_with_match": 0,
+        "images_in_train": 0,
+        "images_in_test": 0,
+        "total_images_affected": 0,
+        "total_cross_split_pairs_le_4": 0
+      }
+    },
+    "val_vs_test": {
+      "hamming_0": {
+        "unique_hashes_shared": 0,
+        "images_in_val": 0,
+        "images_in_test": 0,
+        "total_images_affected": 0
+      },
+      "hamming_le_4": {
+        "unique_hashes_val_with_match": 0,
+        "unique_hashes_test_with_match": 0,
+        "images_in_val": 0,
+        "images_in_test": 0,
+        "total_images_affected": 0,
+        "total_cross_split_pairs_le_4": 0
+      }
+    }
   }
 }
