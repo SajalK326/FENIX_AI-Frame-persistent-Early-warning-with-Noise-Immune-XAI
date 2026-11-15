@@ -38,3 +38,6 @@ Thumbs.db
 
 *.sha256
 requirements.txt
+
+# Scripts
+scripts/
