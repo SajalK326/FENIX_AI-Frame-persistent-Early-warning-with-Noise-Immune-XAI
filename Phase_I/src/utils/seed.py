@@ -1,24 +1,13 @@
-"""
-Deterministic Seeding Utility for PYROS (Phase I)
-Ensures bitwise reproducibility across NumPy, Python standard library,
-and PyTorch (CPU and CUDA).
-"""
-
 import os
 import random
 import numpy as np
 
 
 def set_seed(seed: int = 42) -> int:
-    """
-    Set fixed random seeds across all active random number generators.
+    # Set fixed random seeds across all active random number generators.
+    # Args: seed (int): The integer random seed (default: 42).
+    # Returns: int: The active seed value.
 
-    Args:
-        seed (int): The integer random seed (default: 42).
-
-    Returns:
-        int: The active seed value.
-    """
     os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
@@ -37,7 +26,6 @@ def set_seed(seed: int = 42) -> int:
         pass
 
     return seed
-
 
 if __name__ == "__main__":
     active_seed = set_seed(42)

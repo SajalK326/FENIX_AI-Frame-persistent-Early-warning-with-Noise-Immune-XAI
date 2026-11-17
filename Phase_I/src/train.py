@@ -1,5 +1,5 @@
 """
-PYROS Training and Validation Engine.
+FENIX AI Training and Validation Engine.
 
 Executes deterministic multi-label training for D-Fire classification models.
 Supports:
@@ -29,7 +29,6 @@ import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
 
-# Ensure project root is in path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -46,12 +45,10 @@ from Phase_I.src.eval.metrics import (
 
 
 def get_parameter_groups(model: nn.Module, model_name: str, backbone_lr: float, head_lr: float):
-    """
-    Construct parameter groups for differential learning rate.
-    Scratch_CNN uses a single learning rate (backbone_lr).
-    Pretrained models (Reference and Adapted) use backbone_lr for feature extractor
-    and head_lr for the classification head.
-    """
+    # Construct parameter groups for differential learning rate.
+    # Scratch_CNN uses a single learning rate (backbone_lr).
+    # Pretrained models (Reference and Adapted) use backbone_lr for feature extractor and head_lr for the classification head.
+
     if model_name == "Scratch_CNN":
         return [{"params": [p for p in model.parameters() if p.requires_grad], "lr": backbone_lr}]
 
@@ -75,14 +72,9 @@ def get_parameter_groups(model: nn.Module, model_name: str, backbone_lr: float, 
     return groups
 
 
-def train_one_epoch(
-    model: nn.Module,
-    dataloader: torch.utils.data.DataLoader,
-    criterion: nn.Module,
-    optimizer: torch.optim.Optimizer,
-    device: torch.device
-) -> Tuple[float, float]:
-    """Train for a single epoch with fast GPU accumulation."""
+def train_one_epoch(model: nn.Module, dataloader: torch.utils.data.DataLoader, criterion: nn.Module, optimizer: torch.optim.Optimizer, device: torch.device) -> Tuple[float, float]:
+    # Train for a single epoch with fast GPU accumulation.
+
     model.train()
     total_loss = 0.0
     tp_s, fp_s, fn_s = 0, 0, 0
@@ -100,7 +92,7 @@ def train_one_epoch(
 
         total_loss += loss.item() * len(targets)
 
-        # Fast GPU metric accumulation without CPU/GPU sync bottleneck
+        # Fast GPU metric accumulation
         with torch.no_grad():
             preds = (torch.sigmoid(logits) >= 0.50).float()
             # Smoke (class 0)
@@ -119,14 +111,8 @@ def train_one_epoch(
     return epoch_loss, train_f1
 
 
-def evaluate(
-    model: nn.Module,
-    dataloader: torch.utils.data.DataLoader,
-    criterion: nn.Module,
-    device: torch.device,
-    threshold: float = 0.50
-) -> Tuple[float, Dict[str, Any], np.ndarray, np.ndarray]:
-    """Evaluate model on a dataloader without gradients."""
+def evaluate(model: nn.Module, dataloader: torch.utils.data.DataLoader, criterion: nn.Module, device: torch.device, threshold: float = 0.50) -> Tuple[float, Dict[str, Any], np.ndarray, np.ndarray]:
+
     model.eval()
     total_loss = 0.0
     all_preds, all_targets = [], []
@@ -151,7 +137,8 @@ def evaluate(
 
 
 def plot_training_curves(history: pd.DataFrame, run_id: str, save_path: Path):
-    """Plot multi-panel training and validation curves."""
+    # Plot multi-panel training and validation curves
+
     fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
     # Loss curve
@@ -186,7 +173,8 @@ def plot_training_curves(history: pd.DataFrame, run_id: str, save_path: Path):
 
 
 def append_to_experiment_log(log_entry: Dict[str, Any], exp_log_path: Path):
-    """Append a row to results/experiment_log.csv conforming to the single canonical schema."""
+    #Append a row to results/experiment_log.csv conforming to the single canonical schema.
+
     exp_log_path.parent.mkdir(parents=True, exist_ok=True)
     headers = [
         'run_id', 'timestamp', 'seed', 'data_version', 'split_manifest_sha256',
@@ -203,18 +191,9 @@ def append_to_experiment_log(log_entry: Dict[str, Any], exp_log_path: Path):
         row_df.to_csv(exp_log_path, mode='a', header=False, index=False)
 
 
-def run_training(
-    model_name: str,
-    seed: int = 42,
-    epochs: int = 15,
-    batch_size: int = 64,
-    backbone_lr: float = 1e-4,
-    head_lr: Optional[float] = None,
-    patience: int = 4,
-    mode: str = "train",
-    notes: Optional[str] = None
-) -> Dict[str, Any]:
-    """Execute training pipeline for a given model and hyperparameter setting."""
+def run_training(model_name: str, seed: int = 42, epochs: int = 15, batch_size: int = 64, backbone_lr: float = 1e-4, head_lr: Optional[float] = None, patience: int = 4, mode: str = "train", notes: Optional[str] = None) -> Dict[str, Any]:
+    # Execute training pipeline for a given model and hyperparameter setting
+
     config_path = PROJECT_ROOT / "Phase_I/configs/base.yaml"
     with open(config_path, "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
@@ -281,14 +260,14 @@ def run_training(
         seed=seed
     )
 
-    # Model instantiation
+    # Model
     model = get_model(model_name, num_classes=2, pretrained=True).to(device)
 
-    # Loss function with positive weights from train split
+    # Loss function
     pos_weights = torch.tensor(cfg["training"]["pos_weight"], dtype=torch.float32, device=device)
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weights)
 
-    # Optimizer with differential learning rates
+    # Optimizer
     param_groups = get_parameter_groups(model, model_name, backbone_lr, head_lr)
     optimizer = AdamW(param_groups, weight_decay=weight_decay)
 

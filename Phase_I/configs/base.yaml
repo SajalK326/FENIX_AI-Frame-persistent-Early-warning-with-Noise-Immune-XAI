@@ -1,6 +1,7 @@
 project:
-  name: "PYROS"
-  full_name: "Predictive YOLO Risk and Outbreak Surveillance Engine"
+  name: "FENIX_AI"
+  full_name: "Frame-persistent Early-warning with Noise-Immune XAI"
+  legacy_name: "PYROS"
   project_type: "Deep Learning PBL"
   phase: "Phase_I"
   version: "1.0.0"

@@ -1,6 +1,6 @@
-# Phase I Project Proposal: PYROS
+# Phase I Project Proposal: FENIX AI
 
-**PYROS: Predictive YOLO Risk and Outbreak Surveillance Engine**  
+**FENIX AI: Frame-persistent Early-warning with Noise-Immune XAI**
 **Deep Learning PBL**  
 
 * **Student Name:** Sajal Kapoor
@@ -62,5 +62,6 @@
 ---
 
 ## 6. Responsible AI & Surveillance Safeguard Statement
+
 * **Intended Use:** Detection of open flames, embers, and rising smoke plumes in wildland and forest environments.
-* **Surveillance Safeguard:** PYROS is strictly designed for environmental hazard detection. The pipeline does not perform human facial recognition, license plate reading, or private individual tracking. All data processing conforms to privacy-preserving environmental telemetry standards.
+* **Surveillance Safeguard:** FENIX AI is strictly designed for environmental hazard detection. The pipeline does not perform human facial recognition, license plate reading, or private individual tracking. All data processing conforms to privacy-preserving environmental telemetry standards.
