@@ -17,9 +17,10 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Data & Datasets
-data/
-datasets/
+# Data & Datasets (root only - raw image/label datasets excluded from git)
+/data/
+/datasets/
+!Phase_I/src/data/
 *.zip
 *.tar
 *.tar.gz
@@ -41,3 +42,11 @@ requirements.txt
 
 # Scripts
 scripts/
+
+# Notebooks
+notebooks/
+Phase_I/src/models/adapted_resnet.ipynb
+Phase_I/src/models/baseline_resnet.ipynb
+Phase_I/src/models/Evidences.ipynb
+Phase_I/src/models/scratch_cnn.ipynb
+Phase_I/src/models/__init__.ipynb
