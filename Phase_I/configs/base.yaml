@@ -100,5 +100,5 @@ paths:
   results_dir: "Phase_I/results"
   curves_dir: "Phase_I/results/curves"
   experiment_log: "Phase_I/results/experiment_log.csv"
-  source_log: "Phase_I/logs/source_contribution_log.csv"
-  genai_log: "Phase_I/logs/genai_log.csv"
+  source_log: "Phase_I/logs/citeLog.csv"
+  genai_log: "Phase_I/logs/aiLog.csv"

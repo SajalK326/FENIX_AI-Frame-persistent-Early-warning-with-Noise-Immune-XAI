@@ -50,3 +50,11 @@ Phase_I/src/models/baseline_resnet.ipynb
 Phase_I/src/models/Evidences.ipynb
 Phase_I/src/models/scratch_cnn.ipynb
 Phase_I/src/models/__init__.ipynb
+
+# Other Files
+Phase_I/tests/test_logs_format.py
+Phase_I/results/PHASE_I_STATUS.md
+Phase_I/results/tensor_shapes_PYROS_Adapted_ResNet18.md
+Phase_I/results/tensor_shapes_Reference_ResNet18_Baseline.md
+Phase_I/results/tensor_shapes_Scratch_CNN.md
+Phase_I/results/model_justifications.md
