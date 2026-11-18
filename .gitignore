@@ -58,3 +58,4 @@ Phase_I/results/tensor_shapes_PYROS_Adapted_ResNet18.md
 Phase_I/results/tensor_shapes_Reference_ResNet18_Baseline.md
 Phase_I/results/tensor_shapes_Scratch_CNN.md
 Phase_I/results/model_justifications.md
+Phase_I/tests/test_experiment_log.py

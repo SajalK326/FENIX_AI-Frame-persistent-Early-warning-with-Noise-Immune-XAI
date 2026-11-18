@@ -177,7 +177,7 @@ def append_to_experiment_log(log_entry: Dict[str, Any], exp_log_path: Path):
 
     exp_log_path.parent.mkdir(parents=True, exist_ok=True)
     headers = [
-        'run_id', 'timestamp', 'seed', 'data_version', 'split_manifest_sha256',
+        'run_id', 'seed', 'data_version', 'split_manifest_sha256',
         'model_name', 'hyperparameters_json', 'best_epoch', 'selection_criterion',
         'val_loss', 'val_recall_smoke', 'val_recall_fire', 'val_precision_smoke',
         'val_precision_fire', 'val_far', 'val_f1', 'threshold', 'test_macro_f1',
