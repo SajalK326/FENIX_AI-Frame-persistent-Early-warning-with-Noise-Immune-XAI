@@ -51,7 +51,8 @@ Phase_I/src/models/Evidences.ipynb
 Phase_I/src/models/scratch_cnn.ipynb
 Phase_I/src/models/__init__.ipynb
 
-# Other Files
+# Other Files and Folders
+search_curves/
 Phase_I/tests/test_logs_format.py
 Phase_I/results/PHASE_I_STATUS.md
 Phase_I/results/tensor_shapes_PYROS_Adapted_ResNet18.md
